@@ -1,0 +1,87 @@
+name: Bug report
+description: Report a crash, an error or an incorrect result.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report. If possible, include a small `.dbuf` schema that shows the problem.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      description: Where does the problem occur?
+      options:
+        - Type checker / parser (dbuf-core)
+        - Code generation (dbuf-gen)
+        - Language server (dbuf-lsp)
+        - Formatter (dbuf-format)
+        - Command-line tool (dbuf)
+        - Rust runtime (dbuf-rust-runtime)
+        - Build / CI
+        - Not sure
+    validations:
+      required: true
+
+  - type: dropdown
+    id: checker-kind
+    attributes:
+      label: Is this a type checker error?
+      description: If the checker accepts or rejects a schema incorrectly, select the applicable option.
+      options:
+        - "No"
+        - Accepts an incorrect schema (false accept)
+        - Rejects a correct schema (false reject)
+    validations:
+      required: false
+
+  - type: textarea
+    id: schema
+    attributes:
+      label: Schema
+      description: Write a minimal `.dbuf` schema that causes the problem.
+      render: dbuf
+    validations:
+      required: false
+
+  - type: textarea
+    id: command
+    attributes:
+      label: Command or steps
+      description: Write the command that you ran. For LSP problems, write the steps in the editor.
+      placeholder: cargo run -p dbuf --features all -- compile --file schema.dbuf --output rust
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: Include the full error output or the panic message.
+      render: text
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: Write the output of `git rev-parse --short HEAD`, or the release that you use.
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Write the OS and the output of `rustc --version`. For LSP problems, also write the editor.
+    validations:
+      required: false

@@ -1,0 +1,54 @@
+name: Feature request
+description: Suggest an improvement to the tooling (CLI, code generators, LSP, formatter).
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For changes to the language itself (syntax, typing rules, semantics), use the Design proposal form instead.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Type checker / parser (dbuf-core)
+        - Code generation (dbuf-gen)
+        - Language server (dbuf-lsp)
+        - Formatter (dbuf-format)
+        - Command-line tool (dbuf)
+        - Rust runtime (dbuf-rust-runtime)
+        - Build / CI / docs
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What do you want to do? What prevents it at this time?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What do you want to occur? If possible, include examples of input and output.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I want to do this work myself.
+          required: false
