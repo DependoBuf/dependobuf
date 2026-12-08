@@ -1,0 +1,50 @@
+name: Design proposal
+description: Propose a change to the DBuf language (syntax, typing rules, semantics, wire format).
+labels: ["needs-design"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The maintainers must agree to a language change before someone writes the code. For a large change, write the full design in this issue. Update the issue when the design changes.
+        When the maintainers accept the design, they remove the `needs-design` label.
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation
+      description: What can the language not express or check at this time? Who will use this change?
+    validations:
+      required: true
+
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: Write a schema that uses the proposed feature. Tell what the checker must do with it.
+      render: dbuf
+    validations:
+      required: true
+
+  - type: textarea
+    id: semantics
+    attributes:
+      label: Proposed semantics
+      description: Write the typing rules, the evaluation and normalisation behaviour, and the effect on the generated code. Informal rules are satisfactory.
+    validations:
+      required: true
+
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Compatibility
+      description: Does this change the meaning of existing schemas, the generated APIs, or the wire format?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and prior art
+      description: Write the other designs that you examined, and similar features in other languages (Protobuf, Agda, Idris, Lean, ...).
+    validations:
+      required: false

@@ -1,0 +1,8 @@
+# On macOS, the linker fails on some generated symbol names because they are
+# too long. The v0 symbol mangling scheme makes these names shorter.
+[target.'cfg(target_os = "macos")']
+rustflags = ["-C", "symbol-mangling-version=v0"]
+
+[alias]
+# Mirrors the CI
+lint = "clippy --all-targets --all-features -- -D warnings"
